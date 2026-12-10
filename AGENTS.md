@@ -1,0 +1,3 @@
+# Agent instructions
+
+Apply the [canonical shared execution and resource protocol](https://github.com/FedorMilovanov/AuditRepo/blob/main/LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) and [operating model](https://github.com/FedorMilovanov/AuditRepo/blob/main/AUDITREPO_OPERATING_MODEL.md). Owner directive 2026-12-10: existing authorized direct API/CLI/SDK first for supported operations; use Desktop Commander, TinyFish/Fish, Firecrawl, vidIQ and other metered tools when they add concrete necessary capability or evidence. Avoid duplicate equivalent calls and quota evasion; never replace required visual/browser evidence with API-only checks. Preserve existing route, redirect, portfolio, privacy and publication constraints. This pointer grants no deployment authority.
