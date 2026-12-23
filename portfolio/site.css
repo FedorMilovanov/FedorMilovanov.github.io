@@ -80,3 +80,9 @@
 @media(min-width:1001px){.top{position:sticky;top:0;z-index:10}.section[id],.contact[id]{scroll-margin-top:100px}}
 @media(max-width:620px){.hero-specialties{gap:6px}.hero-specialties span{font-size:.7rem}.contact-monogram{padding-bottom:18px;margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* V4 ? locally served film artwork and tighter hero proportions. */
+.film img{aspect-ratio:16/9;object-fit:cover;background:#263a30}
+.hero-gallery{max-height:570px}
+@media(min-width:1001px){.hero{padding:76px 0 82px}.hero-layout{gap:40px}.hero-gallery{align-self:center;max-height:510px}}
+@media(max-width:620px){.hero{padding:38px 0 44px}.hero-layout{gap:22px}.hero h1{font-size:clamp(2.25rem,9vw,3rem);line-height:1.04}.hero p{font-size:.94rem;line-height:1.55}.hero-specialties{margin-top:16px;gap:6px}.hero-specialties span{padding:5px 8px;font-size:.66rem}.hero .actions{margin-top:16px}.hero-gallery{width:100%;aspect-ratio:1.45;max-height:280px}.hero-shot-main{width:82%}.hero-shot-small{width:58%}.hero-shot-phone{width:23%}.hero-shot span{font-size:.58rem;padding:5px 7px}}
