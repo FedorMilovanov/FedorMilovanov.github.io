@@ -121,5 +121,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b6
  .btn:hover,.film:hover{transform:none}
 }
 
-/* V6 visual correction: project cards use a tighter editorial crop; full screenshots remain in the visual-study section. */
-#projects .project-cover{aspect-ratio:16/9;object-fit:cover;object-position:center top;background:#e8ebe4}
+/* V7: keep complete product screenshots visible in project cards on desktop and mobile. */
+#projects .project-cover{aspect-ratio:8/5;object-fit:contain;object-position:center;background:#e8ebe4;height:auto}
