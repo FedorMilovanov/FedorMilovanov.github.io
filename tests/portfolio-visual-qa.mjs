@@ -45,6 +45,11 @@ try {
       title: document.title,
       lang: document.documentElement.lang,
       horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
+      projectCovers: [...document.querySelectorAll('#projects .project-cover')].map(image => ({
+        src: image.getAttribute('src'),
+        objectFit: getComputedStyle(image).objectFit,
+        aspectRatio: Number((image.getBoundingClientRect().width / image.getBoundingClientRect().height).toFixed(3))
+      })),
       filmCards,
       images,
       duplicateIds,
@@ -55,7 +60,12 @@ try {
     };
   });
 
+  if (result.lang !== locale) throw new Error(`Expected html lang=${locale}, got ${result.lang}`);
+  if (!result.title.trim()) throw new Error('Missing document title');
   if (result.filmCards !== 5) throw new Error(`Expected 5 film cards, got ${result.filmCards}`);
+  if (result.projectCovers.length !== 4) throw new Error(`Expected 4 project covers, got ${result.projectCovers.length}`);
+  const croppedCovers = result.projectCovers.filter(image => image.objectFit !== 'contain' || Math.abs(image.aspectRatio - 1.6) > 0.03);
+  if (croppedCovers.length) throw new Error(`Project screenshots are clipped or distorted: ${JSON.stringify(croppedCovers)}`);
   if (result.horizontalOverflow) throw new Error('Horizontal overflow detected');
   if (result.duplicateIds.length) throw new Error(`Duplicate IDs: ${result.duplicateIds.join(', ')}`);
   if (result.missingAnchors.length) throw new Error(`Broken anchors: ${result.missingAnchors.join(', ')}`);
