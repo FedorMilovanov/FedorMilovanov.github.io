@@ -86,3 +86,37 @@
 .hero-gallery{max-height:570px}
 @media(min-width:1001px){.hero{padding:76px 0 82px}.hero-layout{gap:40px}.hero-gallery{align-self:center;max-height:510px}}
 @media(max-width:620px){.hero{padding:38px 0 44px}.hero-layout{gap:22px}.hero h1{font-size:clamp(2.25rem,9vw,3rem);line-height:1.04}.hero p{font-size:.94rem;line-height:1.55}.hero-specialties{margin-top:16px;gap:6px}.hero-specialties span{padding:5px 8px;font-size:.66rem}.hero .actions{margin-top:16px}.hero-gallery{width:100%;aspect-ratio:1.45;max-height:280px}.hero-shot-main{width:82%}.hero-shot-small{width:58%}.hero-shot-phone{width:23%}.hero-shot span{font-size:.58rem;padding:5px 7px}}
+
+/* V5 finishing pass: focus, editorial rhythm, image framing and share identity. */
+:root{scroll-behavior:smooth;scroll-padding-top:96px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#d9c99e;color:#17251e}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b69b5d;outline-offset:4px;border-radius:3px}
+.hero .kicker{font-size:.76rem;font-weight:700;text-transform:uppercase}
+.hero p{font-size:clamp(1rem,1.3vw,1.13rem);line-height:1.75;max-width:660px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-weight:700;letter-spacing:.01em;transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+#projects .case{display:flex;flex-direction:column;align-items:flex-start}
+#projects .case .project-cover,#projects .case .project-mark{flex:none}
+#projects .case p{line-height:1.72}
+#projects .case .links{margin-top:auto;width:100%;padding-top:18px}
+.project-cover{background:linear-gradient(135deg,#e7e9e1,#f5f3eb)}
+.film{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.film:hover{transform:translateY(-4px);box-shadow:0 16px 34px #07140c55}
+.film img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.film span{letter-spacing:.005em}
+.section-head p{line-height:1.75}
+.metric strong{letter-spacing:-.045em}
+.foot{border-top:1px solid #536455}
+@media(max-width:620px){
+ :root{scroll-padding-top:20px}
+ .hero .actions{display:grid;grid-template-columns:1fr}
+ .hero .actions .btn{width:100%;text-align:center}
+ #projects .case p{font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ .btn,.film,#projects .case{transition:none!important}
+ .btn:hover,.film:hover{transform:none}
+}
