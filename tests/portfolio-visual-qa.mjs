@@ -73,8 +73,8 @@ try {
   if (!result.mainLandmark) throw new Error('Missing main landmark');
   const brokenImages = result.images.filter(image => !image.loaded);
   if (brokenImages.length) throw new Error(`Broken images: ${brokenImages.map(image => image.src).join(', ')}`);
-  const missingAlt = result.images.filter(image => !image.alt);
-  if (missingAlt.length) throw new Error(`Images without alt attributes: ${missingAlt.map(image => image.src).join(', ')}`);
+  const missingAlt = result.images.filter(image => !image.alt || !image.alt.trim());
+  if (missingAlt.length) throw new Error(`Images without meaningful alt text: ${missingAlt.map(image => image.src).join(', ')}`);
   if (errors.length) throw new Error(`Browser console/page errors: ${errors.join(' | ')}`);
 
   const outDir = path.resolve('artifacts/portfolio');
