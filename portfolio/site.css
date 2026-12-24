@@ -120,3 +120,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b6
  .btn,.film,#projects .case{transition:none!important}
  .btn:hover,.film:hover{transform:none}
 }
+
+/* V6 visual correction: project cards use a tighter editorial crop; full screenshots remain in the visual-study section. */
+#projects .project-cover{aspect-ratio:16/9;object-fit:cover;object-position:center top;background:#e8ebe4}
