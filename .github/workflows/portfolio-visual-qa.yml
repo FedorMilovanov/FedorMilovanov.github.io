@@ -1,0 +1,63 @@
+name: Portfolio visual QA
+
+on:
+  pull_request:
+    paths:
+      - 'portfolio/**'
+      - '.github/workflows/portfolio-visual-qa.yml'
+      - 'tests/portfolio-visual-qa.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-visual-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-qa:
+    name: ${{ matrix.browser }} / ${{ matrix.locale }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        locale: [ru, en]
+        viewport:
+          - { name: desktop, width: 1440, height: 900 }
+          - { name: mobile, width: 390, height: 844 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run static portfolio server
+        run: |
+          python3 -m http.server 4173 --directory . > /tmp/portfolio-http.log 2>&1 &
+          echo $! > /tmp/portfolio-http.pid
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/portfolio/ >/dev/null && exit 0; sleep 1; done
+          cat /tmp/portfolio-http.log
+          exit 1
+      - name: Run visual and responsive checks
+        env:
+          BROWSER: ${{ matrix.browser }}
+          LOCALE: ${{ matrix.locale }}
+          VIEWPORT_NAME: ${{ matrix.viewport.name }}
+          VIEWPORT_WIDTH: ${{ matrix.viewport.width }}
+          VIEWPORT_HEIGHT: ${{ matrix.viewport.height }}
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/portfolio-visual-qa.mjs
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ matrix.browser }}-${{ matrix.locale }}-${{ matrix.viewport.name }}
+          path: artifacts/portfolio/
+          if-no-files-found: ignore
+          retention-days: 14
