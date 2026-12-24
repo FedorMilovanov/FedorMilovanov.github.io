@@ -1,0 +1,9 @@
+# Portfolio discovery for fedormilovanov.github.io
+# The canonical portfolio lives under /portfolio/.
+# The root homepage serves a separate project; its canonical host is gospod-bog.ru.
+
+User-agent: *
+Allow: /portfolio/
+Disallow: /
+
+Sitemap: https://fedormilovanov.github.io/sitemap.xml
