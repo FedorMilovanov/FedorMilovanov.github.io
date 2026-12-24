@@ -32,7 +32,7 @@ try {
     const images = [...document.images].map(image => ({
       src: image.getAttribute('src'),
       loaded: image.complete && image.naturalWidth > 0,
-      alt: image.hasAttribute('alt')
+      alt: image.getAttribute('alt') ?? ''
     }));
     const ids = [...document.querySelectorAll('[id]')].map(element => element.id);
     const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
