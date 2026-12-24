@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   visual-qa:
-    name: ${{ matrix.browser }} / ${{ matrix.locale }}
+    name: ${{ matrix.browser }} / ${{ matrix.locale }} / ${{ matrix.viewport.name }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
